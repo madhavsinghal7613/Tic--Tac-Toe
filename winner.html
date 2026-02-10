@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tic - Tac - Toe</title>
+    <link rel="stylesheet" href="winner.css" />
+    
+  </head>
+  <body>
+    <div class="card">
+        <div class="text-details"></div>
+      <h1 id="winnerText">Winner</h1>
+      <p id="details"></p>
+      <a class="btn" href="tic-tac-toe-3.html">Play again</a>
+      </div>
+    </div>
+
+    <script>
+      const params = new URLSearchParams(window.location.search);
+      const winner = params.get('winner') || '';
+      const symbol = params.get('symbol') || '';
+        const player1 = params.get('player1') || '';
+        const player2 = params.get('player2') || '';
+        const isTie = params.get('tie') === 'true';
+
+        if (isTie) {
+          document.getElementById('winnerText').textContent = "It's a Tie!";
+          document.getElementById('details').textContent = 'Both players played well!';
+        } else if (winner) {
+          document.getElementById('winnerText').textContent = winner + ' wins!';
+          document.getElementById('details').textContent = symbol ? ('Symbol: ' + symbol) : '';
+        } else {
+          document.getElementById('winnerText').textContent = 'No winner';
+        }
+
+        // Build the play again link with player names
+        let playAgainHref = 'tic-tac-toe-3.html';
+        if (player1 || player2) {
+          const gameParams = new URLSearchParams();
+          if (player1) gameParams.set('player1', player1);
+          if (player2) gameParams.set('player2', player2);
+          playAgainHref += '?' + gameParams.toString();
+        }
+        document.querySelector('.btn').href = playAgainHref;
+    </script>
+  </body>
+</html>
